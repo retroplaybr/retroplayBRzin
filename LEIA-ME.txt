@@ -1,0 +1,27 @@
+RETROPLAY COM PAINEL ADMIN
+
+Arquivos principais:
+- index.html
+- library.html
+- emulator.html
+- admin.html
+- systems.json
+- games.json
+
+PAINEL ADMIN
+Abra: /admin.html
+Senha inicial: retroplay123
+
+IMPORTANTE:
+Como GitHub Pages é uma hospedagem estática, o painel não consegue gravar diretamente no repositório.
+O fluxo é:
+1. Entre no admin.html.
+2. Cadastre/edite os jogos.
+3. Clique em "Baixar games.json atualizado".
+4. No GitHub, substitua o arquivo games.json pelo arquivo baixado.
+5. O catálogo público será atualizado após o deploy.
+
+SEGURANÇA
+A proteção de senha deste painel é apenas básica/client-side. Para um painel realmente privado e capaz de gravar no site automaticamente, use um backend com autenticação (por exemplo Supabase/Firebase/Cloudflare Workers).
+
+A senha inicial está configurada como: retroplay123

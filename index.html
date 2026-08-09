@@ -1,0 +1,24 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RetroPlay</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#05070a;color:#fff;font-family:Segoe UI,Arial,sans-serif;overflow:hidden}
+body{background:radial-gradient(circle at 50% 43%,rgba(74,94,130,.22),transparent 34%),linear-gradient(180deg,#0b1119 0%,#05070a 74%)}
+.app{height:100%;display:flex;flex-direction:column}header{height:84px;padding:0 30px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #111923}
+.brand{font-weight:950;letter-spacing:.13em;font-size:26px}.brand span{color:#a8bde5}nav{display:flex;gap:24px;font-size:12px;color:#8b97aa}nav b{color:white}
+main{flex:1;display:flex;flex-direction:column;justify-content:center}.hero{text-align:center;margin-bottom:20px}.hero h1{margin:0;font-size:16px;letter-spacing:.18em;color:#a9b5c7;text-transform:uppercase}
+.hero p{margin:8px 0 0;color:#687487;font-size:12px}.carousel{position:relative;height:420px;display:flex;align-items:center;justify-content:center}
+.card{position:absolute;width:310px;height:320px;border-radius:28px;border:1px solid #263246;background:linear-gradient(145deg,#17202c,#0d1219);display:flex;flex-direction:column;justify-content:center;align-items:center;transition:.28s;opacity:0;box-shadow:0 28px 80px rgba(0,0,0,.45);cursor:pointer}
+.badge{width:145px;height:145px;border-radius:50%;display:grid;place-items:center;border:2px solid #657793;background:#202b3c;font-size:40px;font-weight:950}.card h2{font-size:28px;margin:20px 0 6px}.card p{margin:0;color:#8b97aa;font-size:11px}
+.active{opacity:1;transform:translateX(0) scale(1);border-color:#7187aa}.prev{opacity:.25;transform:translateX(-410px) scale(.72)}.next{opacity:.25;transform:translateX(410px) scale(.72)}
+footer{height:70px;border-top:1px solid #171e28;padding:0 30px;display:flex;align-items:center;justify-content:space-between;color:#7f8b9e;font-size:12px}kbd{padding:5px 8px;border:1px solid #394558;border-radius:8px;background:#111722;color:white}
+</style></head><body><div class="app"><header><div class="brand">RETRO<span>PLAY</span></div><nav><b>INÍCIO</b><span>JOGOS</span><span>CONSOLES</span></nav></header>
+<main><div class="hero"><h1>Escolha um console</h1><p>Use teclado, mouse ou controle</p></div><div class="carousel" id="carousel"></div></main>
+<footer><div>RETROPLAY</div><div><kbd>← →</kbd> navegar &nbsp; <kbd>ENTER / A</kbd> abrir</div></footer></div>
+<script>
+let systems=[],current=1,latch=false;const c=document.getElementById('carousel');
+fetch('systems.json').then(r=>r.json()).then(data=>{systems=data;build()});
+function build(){systems.forEach((s,i)=>{const e=document.createElement('div');e.className='card';e.innerHTML=`<div class="badge">${s.short}</div><h2>${s.name}</h2><p>${s.core.toUpperCase()}</p>`;e.onclick=()=>{current=i;render();openSystem()};c.appendChild(e)});render();poll()}
+function render(){[...c.children].forEach((e,i)=>{const d=i-current;e.className='card '+(d===0?'active':d===-1?'prev':d===1?'next':'')})}
+function move(n){current=(current+n+systems.length)%systems.length;render()} function openSystem(){location.href='library.html?system='+encodeURIComponent(systems[current].id)}
+addEventListener('keydown',e=>{if(e.key==='ArrowLeft')move(-1);if(e.key==='ArrowRight')move(1);if(e.key==='Enter')openSystem()});
+function poll(){const g=navigator.getGamepads?.()[0];if(g){const x=g.axes?.[0]||0,L=g.buttons?.[14]?.pressed||x<-.55,R=g.buttons?.[15]?.pressed||x>.55,A=g.buttons?.[0]?.pressed;if(!latch&&(L||R||A)){if(L)move(-1);else if(R)move(1);else openSystem();latch=true}if(!L&&!R&&!A)latch=false}requestAnimationFrame(poll)}
+</script></body></html>

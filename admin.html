@@ -1,0 +1,27 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin — RetroPlay</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#070a0f;color:#fff;font-family:Segoe UI,Arial,sans-serif}.wrap{max-width:1050px;margin:auto;padding:32px}.panel{background:#111722;border:1px solid #263246;border-radius:18px;padding:24px;margin-bottom:22px}h1,h2{margin-top:0}label{display:block;font-size:12px;color:#93a0b3;margin:14px 0 6px}input,select{width:100%;padding:12px;border-radius:9px;border:1px solid #354257;background:#0b1017;color:#fff}button{padding:11px 15px;border:0;border-radius:9px;font-weight:800;cursor:pointer;margin-top:14px}.primary{background:#fff;color:#000}.danger{background:#321318;color:#ffb8c0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.hidden{display:none}table{width:100%;border-collapse:collapse}td,th{padding:10px;border-bottom:1px solid #263246;text-align:left;font-size:13px}.small{color:#8693a7;font-size:12px}code{background:#0a0f16;padding:3px 6px;border-radius:6px}
+</style></head><body><div class="wrap">
+<div id="login" class="panel"><h1>RetroPlay Admin</h1><p class="small">Área reservada ao proprietário.</p><label>Senha</label><input id="password" type="password"><button class="primary" onclick="login()">Entrar</button><p id="err" class="small"></p></div>
+<div id="app" class="hidden">
+<div class="panel"><h1>Painel Admin</h1><p class="small">Cadastre os jogos e depois baixe o novo <code>games.json</code> para substituir no GitHub.</p></div>
+<div class="panel"><h2>Adicionar jogo</h2><div class="grid">
+<div><label>Nome do jogo</label><input id="title"></div>
+<div><label>Console</label><select id="system"></select></div>
+<div><label>Ano</label><input id="year" placeholder="1994"></div>
+<div><label>URL/caminho da capa</label><input id="cover" placeholder="covers/jogo.jpg"></div>
+</div><label>Caminho/URL da ROM autorizada</label><input id="rom" placeholder="roms/snes/meu-jogo.sfc"><button class="primary" onclick="addGame()">Adicionar</button></div>
+<div class="panel"><h2>Jogos cadastrados</h2><table><thead><tr><th>Jogo</th><th>Console</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="panel"><button class="primary" onclick="downloadJSON()">Baixar games.json atualizado</button> <button onclick="loadCurrent()">Recarregar games.json atual</button></div>
+</div></div>
+<script>
+const HASH='a62af4790ced77b44401339e5900c33e462b7c20ee523ac21d9e335264e3d2f3';let games=[],systems=[];
+async function sha256(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+async function login(){if(await sha256(document.getElementById('password').value)!==HASH){document.getElementById('err').textContent='Senha incorreta.';return}document.getElementById('login').classList.add('hidden');document.getElementById('app').classList.remove('hidden');await init()}
+async function init(){systems=await fetch('systems.json').then(r=>r.json());const s=document.getElementById('system');systems.forEach(x=>s.innerHTML+=`<option value="${x.id}">${x.name}</option>`);await loadCurrent()}
+async function loadCurrent(){games=await fetch('games.json?'+Date.now()).then(r=>r.json()).catch(()=>[]);render()}
+function addGame(){const title=document.getElementById('title').value.trim();if(!title)return;games.push({title,system:document.getElementById('system').value,year:document.getElementById('year').value.trim(),cover:document.getElementById('cover').value.trim(),rom:document.getElementById('rom').value.trim()});render();document.getElementById('title').value=''}
+function removeGame(i){games.splice(i,1);render()}
+function render(){const rows=document.getElementById('rows');rows.innerHTML='';games.forEach((g,i)=>rows.innerHTML+=`<tr><td>${g.title}</td><td>${systems.find(s=>s.id===g.system)?.name||g.system}</td><td><button class="danger" onclick="removeGame(${i})">Excluir</button></td></tr>`)}
+function downloadJSON(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(games,null,2)],{type:'application/json'}));a.download='games.json';a.click();URL.revokeObjectURL(a.href)}
+</script></body></html>

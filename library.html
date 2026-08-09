@@ -1,0 +1,16 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Biblioteca — RetroPlay</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#070a0f;color:white;font-family:Segoe UI,Arial,sans-serif}header{height:88px;border-bottom:1px solid #1d2530;padding:18px 32px;display:flex;align-items:center;justify-content:space-between}h1{margin:5px 0 0;font-size:28px}.muted{color:#8390a4;font-size:12px}.logo{font-weight:950;letter-spacing:.12em}main{padding:34px;max-width:1180px;margin:auto}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px}.game{min-height:290px;border-radius:20px;border:1px solid #2a3545;background:linear-gradient(145deg,#151e29,#0d1218);display:flex;flex-direction:column;justify-content:flex-end;padding:20px;cursor:pointer;overflow:hidden}.cover{height:180px;margin:-20px -20px 18px;background:#10161f center/cover no-repeat;display:grid;place-items:center;font-size:46px}.game h2{margin:0 0 7px}.game p{margin:0;color:#8290a4;font-size:12px}.empty{color:#7e8999}
+</style></head><body>
+<header><div><div class="logo">RETROPLAY</div><h1 id="title"></h1></div><div class="muted">ESC — voltar</div></header>
+<main><div class="grid" id="grid"></div></main>
+<script>
+const p=new URLSearchParams(location.search),id=p.get('system')||'snes';let sys;
+Promise.all([fetch('systems.json').then(r=>r.json()),fetch('games.json').then(r=>r.json())]).then(([systems,games])=>{
+ sys=systems.find(s=>s.id===id)||systems[0];document.getElementById('title').textContent=sys.name;
+ const list=games.filter(g=>g.system===sys.id);const grid=document.getElementById('grid');
+ if(!list.length){grid.innerHTML='<div class="empty">Nenhum jogo cadastrado neste console.</div>';return}
+ list.forEach(g=>{const d=document.createElement('div');d.className='game';const cover=g.cover?`style="background-image:url('${g.cover.replace(/'/g,"")}')"`:'';d.innerHTML=`<div class="cover" ${cover}>${g.cover?'':'🎮'}</div><h2>${g.title}</h2><p>${g.year||''}</p>`;d.onclick=()=>location.href='emulator.html?system='+encodeURIComponent(sys.id)+'&title='+encodeURIComponent(g.title)+'&rom='+encodeURIComponent(g.rom||'');grid.appendChild(d)})
+});
+addEventListener('keydown',e=>{if(e.key==='Escape')location.href='index.html'});
+</script></body></html>

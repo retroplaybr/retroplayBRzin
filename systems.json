@@ -1,0 +1,72 @@
+[
+  {
+    "id": "nes",
+    "name": "Nintendinho",
+    "short": "NES",
+    "core": "nes",
+    "accept": ".nes"
+  },
+  {
+    "id": "snes",
+    "name": "Super Nintendo",
+    "short": "SNES",
+    "core": "snes",
+    "accept": ".sfc,.smc"
+  },
+  {
+    "id": "n64",
+    "name": "Nintendo 64",
+    "short": "N64",
+    "core": "n64",
+    "accept": ".z64,.n64,.v64"
+  },
+  {
+    "id": "gb",
+    "name": "Game Boy",
+    "short": "GB",
+    "core": "gb",
+    "accept": ".gb"
+  },
+  {
+    "id": "gba",
+    "name": "Game Boy Advance",
+    "short": "GBA",
+    "core": "gba",
+    "accept": ".gba"
+  },
+  {
+    "id": "nds",
+    "name": "Nintendo DS",
+    "short": "NDS",
+    "core": "nds",
+    "accept": ".nds"
+  },
+  {
+    "id": "3ds",
+    "name": "Nintendo 3DS",
+    "short": "3DS",
+    "core": "3ds",
+    "accept": ".3ds,.cci,.cxi"
+  },
+  {
+    "id": "megadrive",
+    "name": "Mega Drive",
+    "short": "MD",
+    "core": "segaMD",
+    "accept": ".bin,.md,.gen"
+  },
+  {
+    "id": "ps1",
+    "name": "PlayStation",
+    "short": "PS1",
+    "core": "psx",
+    "accept": ".bin,.cue,.iso,.pbp"
+  },
+  {
+    "id": "psp",
+    "name": "PSP",
+    "short": "PSP",
+    "core": "psp",
+    "accept": ".iso,.cso,.pbp"
+  }
+]
